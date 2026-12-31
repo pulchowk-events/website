@@ -99,6 +99,8 @@ test("fails closed for RPC errors, thrown failures, and malformed or duplicate r
   const invalidResults: Array<Promise<{ data: unknown; error: unknown }>> = [
     Promise.resolve({ data: null, error: new Error("private SQL details") }),
     Promise.resolve({ data: null, error: null }),
+    Promise.resolve({ data: [{ target_url: target }], error: undefined }),
+    Promise.resolve({ data: [{ target_url: target }], error: "" }),
     Promise.resolve({ data: { target_url: target }, error: null }),
     Promise.resolve({ data: [{}], error: null }),
     Promise.resolve({

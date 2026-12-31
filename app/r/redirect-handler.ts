@@ -84,7 +84,11 @@ export function createRedirectGetHandler(
     context: { params: Promise<{ id: string }> },
   ) => {
     const { id } = await context.params;
-    if (!REDIRECT_CATEGORIES.has(category) || !UUID_PATTERN.test(id)) {
+    if (
+      !REDIRECT_CATEGORIES.has(category) ||
+      typeof id !== "string" ||
+      !UUID_PATTERN.test(id)
+    ) {
       return jsonResponse(400, "Invalid redirect");
     }
 
@@ -101,7 +105,7 @@ export function createRedirectGetHandler(
       typeof result !== "object" ||
       !("data" in result) ||
       !("error" in result) ||
-      result.error
+      result.error !== null
     ) {
       console.error("[bot-redirect] Resolver returned an error");
       return jsonResponse(503, "Redirect unavailable");
