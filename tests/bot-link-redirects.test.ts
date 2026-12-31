@@ -84,6 +84,17 @@ test("a canonical UUID is accepted regardless of RFC version or variant bits", a
   assert.equal(resolvedId, nonstandardUuid);
 });
 
+test("allows valid HTTP destinations as well as HTTPS", async () => {
+  const httpTarget = "http://example.org/apply?source=staging#form";
+  const response = await createRedirectGetHandler(
+    "jobs",
+    lookupReturning([{ target_url: httpTarget }]),
+  )(makeRequest("jobs"), { params: Promise.resolve({ id }) });
+
+  assert.equal(response.status, 307);
+  assert.equal(response.headers.get("location"), httpTarget);
+});
+
 test("returns 404 for an unmapped UUID", async () => {
   const response = await createRedirectGetHandler(
     "events",
