@@ -126,7 +126,9 @@ Follow the setup guide in [`pulchowk-events/aggregator`](https://github.com/pulc
 
 ## Deployment
 
-The site deploys to Netlify without extra configuration.
+The current deployment scripts build and deploy through Cloudflare Workers using OpenNext (`npm run deploy`). `netlify.toml` is retained as a forwarding redirect from the old Netlify site. Confirm which stable HTTPS hostname is canonical before configuring bot redirect links; it must serve the `/r/...` paths.
+
+For the bot announcement redirect feature, follow the staging-first migration, configuration, smoke-test, and rollback procedure in [`docs/bot-redirect-links.md`](./docs/bot-redirect-links.md). The bot's redirect URL/enable flag are separate from this website's Supabase environment.
 
 1. Set every variable from `.env.local` in Netlify → **Site settings → Environment variables**. Use the production domain for `NEXTAUTH_URL` and `NEXT_PUBLIC_SITE_URL`.
 2. Add the production OAuth redirect URIs to the Discord and Google consoles.
